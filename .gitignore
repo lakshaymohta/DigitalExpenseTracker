@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Environments
+.venv/
+venv/
+.env
+.env.*
+
+# Databases and local data
+*.db
+*.sqlite3
+*.sqlite
+
+# Logs and caches
+*.log
+*.pid
+*.seed
+.pytest_cache/
+
+# Node/Frontend (just in case)
+node_modules/
+dist/
+.build/
+
+# Editor/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Coverage/Reports
+coverage/
+htmlcov/
+
+# Local files not for git
+/backend/__pycache__/
+/frontend/*.local.*

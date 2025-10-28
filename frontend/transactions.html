@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transactions - Expense Tracker</title>
+    <link rel="stylesheet" href="css/style.css?v=20251028">
+</head>
+<body>
+    <!-- Responsive Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">💰 Expense Tracker</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" onclick="toggleMenu()" type="button">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="transactions.html" class="nav-link active">Transactions</a>
+                <a href="charts.html" class="nav-link">Charts</a>
+                <div class="nav-menu-user">
+                    <span id="username-mobile">Loading...</span>
+                    <button onclick="logout()" class="btn btn-primary">Logout</button>
+                </div>
+            </div>
+            <div class="nav-user">
+                <span id="username">Loading...</span>
+                <button onclick="logout()" class="btn btn-sm">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Floating Add Button -->
+    <button class="floating-add-btn" onclick="showAddModal()" title="Add Transaction">
+        +
+    </button>
+
+    <!-- Message Container for feedback -->
+    <div id="messageContainer" class="message-container" style="display:none;"></div>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>All Transactions</h1>
+            <button class="btn btn-primary" onclick="showAddModal()">+ Add Transaction</button>
+        </div>
+
+        <div class="transactions-layout">
+            <!-- Filters Sidebar -->
+            <aside class="filters-sidebar">
+                <h3>Filters</h3>
+                
+                <div class="filter-group">
+                    <label>Date Range</label>
+                    <input type="date" id="filterFromDate" class="form-control" placeholder="From">
+                    <input type="date" id="filterToDate" class="form-control" placeholder="To" style="margin-top: 0.5rem;">
+                </div>
+
+                <div class="filter-group">
+                    <label>Type</label>
+                    <label style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                        <input type="radio" name="type" value="all" checked style="margin-right: 0.5rem;"> All
+                    </label>
+                    <label style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                        <input type="radio" name="type" value="expense" style="margin-right: 0.5rem;"> Expenses Only
+                    </label>
+                    <label style="display: flex; align-items: center;">
+                        <input type="radio" name="type" value="income" style="margin-right: 0.5rem;"> Income Only
+                    </label>
+                </div>
+
+                <div class="filter-group">
+                    <label>Category</label>
+                    <select id="filterCategory" class="form-control">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary btn-block" onclick="applyFilters()">Apply Filters</button>
+                <button class="btn btn-block" onclick="clearFilters()" style="margin-top: 0.5rem; background: #6b7280; color: white;">Clear Filters</button>
+            </aside>
+
+            <!-- Transactions List -->
+            <div class="transactions-content">
+                <div id="transactionsList">
+                    <div class="loading"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Transaction Modal -->
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddModal()">&times;</span>
+            <h2>Add Transaction</h2>
+            
+            <form id="addTransactionForm">
+                <div class="form-group">
+                    <label>SMS (Optional - Auto-fill)</label>
+                    <textarea id="smsInput" class="form-control" rows="3" placeholder="Paste bank SMS here..."></textarea>
+                    <button type="button" onclick="parseSMS()" class="btn btn-primary" style="margin-top: 0.5rem;">📱 Parse SMS</button>
+                </div>
+
+                <div class="form-group">
+                    <label>Description *</label>
+                    <input type="text" id="description" class="form-control" required placeholder="What was this for?">
+                </div>
+
+                <div class="form-group">
+                    <label>Amount (₹) *</label>
+                    <input type="number" id="amount" class="form-control" step="0.01" required placeholder="0.00">
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <input type="text" id="category" class="form-control" placeholder="Leave blank for AI categorization">
+                    <small style="color: #6b7280;">💡 AI will categorize if left empty</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Date *</label>
+                    <input type="date" id="date" class="form-control" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Add Transaction</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/transactions.js"></script>
+    <script>
+        // Simple hamburger menu toggle
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            const navToggle = document.getElementById('navToggle');
+            navMenu.classList.toggle('open');
+            navToggle.classList.toggle('open');
+            document.body.classList.toggle('menu-open');
+        }
+        
+        // Sync username between desktop and mobile
+        setInterval(function() {
+            const username = document.getElementById('username');
+            const usernameMobile = document.getElementById('username-mobile');
+            if (username && usernameMobile && username.textContent) {
+                usernameMobile.textContent = username.textContent;
+            }
+        }, 100);
+    </script>
+</body>
+</html>
