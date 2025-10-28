@@ -4,13 +4,18 @@ import os
 from google.genai import Client
 from google.genai.errors import APIError
 
-API_KEY = "AIzaSyCB4dK_cYB-qSv8heAltaKl5uc4s8u5o3c"
+# Load API key from environment variable
+API_KEY = os.getenv("GOOGLE_API_KEY")
 
-try:
-    client = Client(api_key=API_KEY)
-except Exception as e:
-    print(f"⚠️ Failed to initialize Gemini Client: {e}")
+if not API_KEY:
+    print("⚠️ GOOGLE_API_KEY environment variable not set. AI categorization will use fallback.")
     client = None
+else:
+    try:
+        client = Client(api_key=API_KEY)
+    except Exception as e:
+        print(f"⚠️ Failed to initialize Gemini Client: {e}")
+        client = None
 
 def categorizeExpense(desc: str, user_categories: list = None) -> str:
     """
